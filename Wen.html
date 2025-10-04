@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pentefire Disciples' Church of God.</title>
+<!--  <link rel="stylesheet" href="web.css">-->
+  
+</head>
+<body>
+  <header>
+    <div class="box1">
+      <img src="pdcg.jpg" alt="Church Logo" />
+      <h1>The Pentefire Disciples' Church of God</h1>
+      <h2>P.D.C.G.</h2>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#palaces">Palaces</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="section">
+    <h2>Welcome to P.D.C.G.</h2>
+    <p>Experience the presence of God in every service.</p>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <p>We are a Bible-believing church focused on spreading love, hope, and faith in Jesus Christ.</p>
+  </section>
+
+  <section id="palaces" class="section">
+    <h2>Palaces</h2>
+    <div class="carousel" id="carousel">
+<div class="carousel-inner">
+      <div class="intro-text">
+        <p>Mark 16:15;<br>
+          And he said unto them, Go ye into all the world, and preach the gospel to every creature.</p>
+        <br>
+        <p>In fulfilling this verse, the Lord himself has planted the church, and the gate of hell can never prevail against it.</p>
+      </div>
+
+      <!-- Slide 1 -->
+      <div class="carousel-slide active">
+        <img src="loj.jpg" alt="Lion of Judah Palace" class="carousel-image">
+        <div class="carousel-caption">
+          <h1>LION OF JUDAH Palace (LOJ) HQ</h1>
+          <h2>Lion Of Judah Palace was founded in the year 2012. It is located at Kilanko, Ilorin, Kwara State.</h2>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-slide">
+        <img src="saw.jpg" alt="Saw Palace" class="carousel-image">
+        <div class="carousel-caption">
+          <h1>SIGNS AND WONDERS Palace</h1>
+          <h2>Signs and Wonders Palace was founded in the year 2014. It is located at Oke-Anu, Ogbomosho, Oyo State.</h2>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-slide">
+        <img src="cod.jpg" alt="City of David" class="carousel-image">
+        <div class="carousel-caption">
+          <h1>City Of David</h1>
+          <h2>City Of David Palace was founded in the year 2016. It is located at Tanke, Ilorin, Kwara State</h2>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="carousel-slide">
+        <img src="dp.jpg" alt="Davidic Palace" class="carousel-image">
+        <div class="carousel-caption">
+          <h1>Dominion Palace</h1>
+          <h2>Dominion Palace was founded in the year 2018. It is located at Ibadan, Oyo State.</h2>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="carousel-slide">
+        <img src="bp.jpg" alt="Bethlehem Palace" class="carousel-image">
+        <div class="carousel-caption">
+          <h1>Breakthrough Palace</h1>
+          <h2>Breakthrough Palace was founded in the year 2021. It is located at Kungu, Ilorin, Kwara State.</h2>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button class="prev" onclick="nextSlide(-1)">❮</button>
+      <button class="next" onclick="nextSlide(1)">❯</button>
+       </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <ul>
+      <h3>Sunday Services</h3>
+      <li>Workers' Meeting - 6:50 AM</li>
+      <li>Sunday School - 9:00 AM</li>
+      <li>Sunday Worship - 10:00 AM</li>
+      <br><br> 
+      <h3>Midweek Services</h3>
+      <li>Bible Study - Tuesday 5:00 PM</li>
+      <li>Prayer Meeting - Thursday 5:00 PM</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; P.D.C.G.</p>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.style.display = 'none');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].style.display = 'block';
+    }
+
+    function nextSlide(n) {
+      showSlide(currentSlide + n);
+    }
+
+    // Auto slide every 6 seconds
+    setInterval(() => nextSlide(1), 6000);
+
+    // Swipe support for mobile
+    const carousel = document.getElementById('carousel');
+    let startX;
+
+    carousel.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    });
+
+    carousel.addEventListener('touchend', e => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) nextSlide(1); // swipe left
+      else if (endX - startX > 50) nextSlide(-1); // swipe right
+    });
+
+    showSlide(currentSlide);
+  </script>
+  
+  <style>
+   {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: #dd9a04;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  background: blue;
+  color: orange;
+  padding: 20px;
+  text-align: center;
+}
+
+img {
+      width: 90px;
+      height: 90px;
+      margin-bottom: 2px;
+    }
+    
+nav a {
+  color: orange;
+  margin: 0 15px;
+  text-decoration: none;
+}
+
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.intro-text p{
+  color:  white;
+}
+
+.carousel-slide {
+  position: relative;
+  display: none; /* only show one at a time for carousel */
+}
+
+.carousel-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  -webkit-text-stroke: 1px black;
+  background-color:
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 80%;
+}
+
+.carousel-slide.active {
+  display: block;
+}
+
+    .carousel-inner button {
+      position: absolute;
+      top: 183.5%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px;
+  background: #003366;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #eee;
+} 
+    
+    
+    
+  </style>
+</body>
+</html>
